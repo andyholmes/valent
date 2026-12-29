@@ -85,6 +85,10 @@ valent_xdp_background_request (ValentXdpBackground *self)
                                  destroy,
                                  xdp_portal_request_background_cb,
                                  NULL);
+#ifdef HAVE_LIBPORTAL_0_10
+  /* libportal 0.10 takes the array; older releases add their own reference */
+  command_line = NULL;
+#endif /* HAVE_LIBPORTAL_0_10 */
 }
 
 #if defined(HAVE_GTK4) && defined(HAVE_LIBPORTAL_GTK4)
