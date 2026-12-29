@@ -258,6 +258,7 @@ config_h_dependencies = {
 foreach define, dep : config_h_dependencies
   config_h.set(define, dep.found())
 endforeach
+config_h.set('HAVE_LIBPORTAL_0_10', libportal_dep.version().version_compare('>= 0.10'))
 
 config_h_functions = {
   'HAVE_CLOCK_GETTIME': 'clock_gettime',
