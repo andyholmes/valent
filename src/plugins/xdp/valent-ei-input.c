@@ -279,7 +279,8 @@ ei_source_dispatch (GSource     *source,
 
       VALENT_NOTE ("Event %s", ei_event_type_to_string (event_type));
 
-      switch ((enum ei_event_type)event_type)
+      /* Not an enum switch: newer libei adds events that older ones don't declare */
+      switch ((int)event_type)
         {
         case EI_EVENT_CONNECT:
           {

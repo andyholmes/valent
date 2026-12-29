@@ -6,6 +6,8 @@
 #
 valent
 andyholmes
+Ådahl
+evcode
 kdeconnect
 
 addressbook
