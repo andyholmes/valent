@@ -61,7 +61,6 @@ valent_xdp_background_request (ValentXdpBackground *self)
 {
   g_autoptr (GPtrArray) command_line = NULL;
   g_autoptr (XdpParent) parent = NULL;
-  g_autoptr (GCancellable) destroy = NULL;
   XdpBackgroundFlags flags = XDP_BACKGROUND_FLAG_NONE;
 
   g_assert (VALENT_IS_XDP_BACKGROUND (self));
@@ -76,13 +75,16 @@ valent_xdp_background_request (ValentXdpBackground *self)
     }
 
   parent = valent_xdp_get_parent ();
-  destroy = valent_object_ref_cancellable (VALENT_OBJECT (self));
+
+  /* No cancellable: the request made on destroy would be cancelled before it is
+   * sent, and libportal (up to 0.11) reads freed memory if one is cancelled
+   * while its D-Bus call is pending. */
   xdp_portal_request_background (valent_xdp_get_default (),
                                  parent,
                                  _("Valent wants to run as a service"),
                                  command_line,
                                  flags,
-                                 destroy,
+                                 NULL,
                                  xdp_portal_request_background_cb,
                                  NULL);
 #ifdef HAVE_LIBPORTAL_0_10
